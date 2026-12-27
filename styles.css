@@ -1,0 +1,1071 @@
+/* ==========================================================================
+   Ceci n'est pas una boda — Alba y Nacho
+   Booklet / Folleto a doble página · Estética Magritte + Litha
+   ========================================================================== */
+
+:root {
+  --bg-desk: #1b1a17;
+  --paper: #efe8cf;
+  --paper-edge: #e4dbb9;
+  --ink: #1c1a17;
+  --ink-muted: #524b3f;
+  --gold: #9a742f;
+  --gold-soft: rgba(154, 116, 47, 0.22);
+  --sage: #3c543e;
+  --sage-hover: #2c3f2e;
+  --cenefa-size: clamp(16px, 2.2vw, 28px);
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "EB Garamond", Georgia, "Times New Roman", serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  background: radial-gradient(circle at 50% 42%, #2b2924 0%, var(--bg-desk) 78%);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   STAGE & NAVIGATION
+   ========================================================================== */
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 56px 56px;
+}
+
+.book-viewport {
+  position: relative;
+  width: min(1200px, 100%);
+  height: min(820px, 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1800px;
+}
+
+/* Side Arrow Buttons */
+.nav-arrow {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 30;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(239, 232, 207, 0.28);
+  background: rgba(27, 26, 23, 0.72);
+  color: var(--paper);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(6px);
+  transition: transform 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+}
+
+.nav-arrow:hover:not(:disabled) {
+  background: rgba(154, 116, 47, 0.85);
+  border-color: var(--paper);
+  transform: translateY(-50%) scale(1.06);
+}
+
+.nav-arrow:disabled {
+  opacity: 0.18;
+  cursor: default;
+}
+
+.nav-prev { left: 10px; }
+.nav-next { right: 10px; }
+
+/* Bottom Pager */
+.pager {
+  position: fixed;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: flex;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(27, 26, 23, 0.78);
+  border: 1px solid rgba(239, 232, 207, 0.2);
+  backdrop-filter: blur(8px);
+}
+
+.pager-dot {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: rgba(239, 232, 207, 0.65);
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  letter-spacing: 0.04em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.pager-dot:hover {
+  color: var(--paper);
+}
+
+.pager-dot.is-active {
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.pager-fs {
+  appearance: none;
+  border: none;
+  border-left: 1px solid rgba(239, 232, 207, 0.22);
+  margin-left: 2px;
+  padding: 2px 6px 2px 10px;
+  background: transparent;
+  color: rgba(239, 232, 207, 0.82);
+  font-size: 0.95rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.15s ease;
+}
+
+.pager-fs:hover {
+  color: var(--paper);
+  transform: scale(1.1);
+}
+
+/* ==========================================================================
+   SPREADS & BOOK PAGE-TURN TRANSITIONS
+   ========================================================================== */
+
+.spread {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(36px) rotateY(-4deg) scale(0.985);
+  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.spread.is-prev {
+  transform: translateX(-36px) rotateY(4deg) scale(0.985);
+}
+
+.spread.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0) rotateY(0deg) scale(1);
+}
+
+/* ==========================================================================
+   SPREAD 0 · PORTADA
+   ========================================================================== */
+
+.cover-card {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  aspect-ratio: 4 / 3;
+  height: 100%;
+  width: auto;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(239, 232, 207, 0.18);
+  cursor: pointer;
+  background: #89c4e1;
+}
+
+.gif-card {
+  cursor: default;
+}
+
+.cover-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cover-cta-bar {
+  position: absolute;
+  bottom: 18px;
+  right: 18px;
+}
+
+.cover-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(239, 232, 207, 0.94);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.cover-card:hover .cover-cta-btn {
+  transform: translateX(3px);
+  background: #ffffff;
+}
+
+/* ==========================================================================
+   OPEN BOOKLET FRAME (MAGRITTE BEIGE + 4-SIDED CENEFA + LOGOTIPO HEADER/FOOTER)
+   ========================================================================== */
+
+.book-frame {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(255, 252, 240, 0.35) 0%, transparent 72%),
+    var(--paper);
+  border-radius: 4px;
+  box-shadow:
+    0 28px 75px rgba(0, 0, 0, 0.62),
+    inset 0 0 36px rgba(138, 118, 76, 0.14);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 4-sided Cenefa Frame */
+.cenefa {
+  position: absolute;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0.92;
+}
+
+.cenefa-top {
+  top: 0;
+  left: var(--cenefa-size);
+  right: var(--cenefa-size);
+  height: var(--cenefa-size);
+  background: url("assets/cenefa_horizontal.png") repeat-x center top / auto 100%;
+}
+
+.cenefa-bottom {
+  bottom: 0;
+  left: var(--cenefa-size);
+  right: var(--cenefa-size);
+  height: var(--cenefa-size);
+  background: url("assets/cenefa_horizontal.png") repeat-x center bottom / auto 100%;
+  transform: scaleY(-1);
+}
+
+.cenefa-left {
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: var(--cenefa-size);
+  background: url("assets/cenefa_vertical.png") repeat-y left center / 100% auto;
+}
+
+.cenefa-right {
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: var(--cenefa-size);
+  background: url("assets/cenefa_vertical.png") repeat-y right center / 100% auto;
+  transform: scaleX(-1);
+}
+
+/* Sheet Interior */
+.sheet-inner {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: calc(var(--cenefa-size) + 8px) calc(var(--cenefa-size) + 22px) calc(var(--cenefa-size) + 6px);
+}
+
+/* Header & Footer with Rotated Logotipo */
+.spread-header,
+.spread-footer {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.spread-header {
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid rgba(28, 26, 23, 0.12);
+}
+
+.spread-footer {
+  padding-top: 6px;
+  margin-top: 6px;
+  border-top: 1px solid rgba(28, 26, 23, 0.12);
+}
+
+.logo-ornament {
+  height: clamp(28px, 4.6vh, 46px);
+  width: auto;
+  display: block;
+  opacity: 0.92;
+  user-select: none;
+}
+
+/* Bottom logo rotated 180° relative to top (so 90° top, 270° bottom) */
+.logo-bottom {
+  transform: rotate(180deg);
+}
+
+.page-num {
+  position: absolute;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+.page-num-left { left: 2px; }
+.page-num-right { right: 2px; }
+
+/* Spread Body */
+.spread-body {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+}
+
+/* ==========================================================================
+   TWO-COLUMN DOUBLE-PAGE SPREAD (PÁGS 3–4 & 5–6)
+   ========================================================================== */
+
+.two-col-spread {
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 0 26px;
+  height: 100%;
+  min-height: 0;
+}
+
+.spine-divider {
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(28, 26, 23, 0.18) 12%,
+    rgba(28, 26, 23, 0.22) 50%,
+    rgba(28, 26, 23, 0.18) 88%,
+    transparent 100%
+  );
+  box-shadow: 0 0 18px 4px rgba(100, 84, 52, 0.12);
+}
+
+.page-col {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 6px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(154, 116, 47, 0.4) transparent;
+}
+
+/* ==========================================================================
+   SPREAD 1 · PSICOMAGIA & VICTORIAN HANDS
+   ========================================================================== */
+
+.psicomagia-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: clamp(14px, 2.5vh, 26px);
+  height: 100%;
+  padding: 6px 12px;
+  overflow-y: auto;
+}
+
+.kicker {
+  font-family: var(--font-display);
+  font-size: clamp(0.85rem, 1.3vw, 1.05rem);
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+.psicomagia-quote {
+  max-width: 680px;
+  font-family: var(--font-display);
+  font-size: clamp(1.3rem, 2.5vw, 2.05rem);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.hands-stage {
+  display: grid;
+  grid-template-columns: minmax(90px, 210px) auto minmax(90px, 210px);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2.8vw, 34px);
+  width: 100%;
+  max-width: 820px;
+  margin-top: 4px;
+}
+
+.victorian-hand {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 2px 3px rgba(28, 26, 23, 0.08));
+  user-select: none;
+}
+
+.hand-right {
+  transform: scaleX(-1);
+}
+
+.music-links {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  min-width: 220px;
+}
+
+.music-caption {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  color: var(--ink-muted);
+  margin-bottom: 2px;
+}
+
+.music-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  background: rgba(255, 253, 246, 0.55);
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+}
+
+.music-btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+  transform: translateY(-1px);
+}
+
+.music-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--gold);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   SPREAD 2 · CUENTO (ALBAN HEFIN) + CARTA DE TAROT LITHA
+   ========================================================================== */
+
+.tale-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 6px;
+}
+
+.tale-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.2vw, 1.95rem);
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.tale-subtitle {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--gold);
+  text-align: center;
+  margin-top: 2px;
+  margin-bottom: 10px;
+}
+
+.prose {
+  font-size: clamp(0.84rem, 1.05vw, 0.94rem);
+  line-height: 1.44;
+  text-align: justify;
+  hyphens: auto;
+  color: var(--ink);
+}
+
+.prose p + p {
+  margin-top: 0.52em;
+}
+
+.has-dropcap::first-letter {
+  font-family: var(--font-display);
+  font-size: 2.7em;
+  font-weight: 600;
+  float: left;
+  line-height: 0.82;
+  padding-right: 6px;
+  padding-top: 3px;
+  color: var(--gold);
+}
+
+.tarot-col {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 6px;
+}
+
+.tarot-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 3px;
+  box-shadow: 0 10px 28px rgba(28, 26, 23, 0.25);
+  display: block;
+}
+
+/* ==========================================================================
+   SPREAD 3 · DETALLES PRÁCTICOS
+   ========================================================================== */
+
+.info-col .prose {
+  font-size: clamp(0.76rem, 0.94vw, 0.86rem);
+  line-height: 1.38;
+}
+
+.info-col .prose p + p {
+  margin-top: 0.44em;
+}
+
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.8vw, 1.58rem);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+  line-height: 1.12;
+}
+
+.section-subtitle {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-style: italic;
+  color: var(--ink-muted);
+  text-align: center;
+  margin-bottom: 7px;
+}
+
+.subsection-title {
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 1.25vw, 1.12rem);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin-top: 16px;
+  margin-bottom: 7px;
+}
+
+.info-col > .subsection-title:first-child {
+  margin-top: 4px;
+}
+
+.date-pill {
+  display: inline-block;
+  font-style: normal;
+  font-weight: 600;
+  color: var(--gold);
+  margin-left: 4px;
+}
+
+.inline-link {
+  color: var(--sage);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  transition: color 0.15s ease;
+}
+
+.inline-link:hover {
+  color: var(--gold);
+}
+
+.rsvp-wrap {
+  margin: 10px 0 4px;
+  text-align: center;
+}
+
+.rsvp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 24px;
+  border-radius: 3px;
+  background: var(--sage);
+  color: var(--paper);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 14px rgba(60, 84, 62, 0.28);
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.rsvp-btn:hover {
+  background: var(--sage-hover);
+  transform: translateY(-1px);
+}
+
+.friki-note {
+  margin-top: 10px !important;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(28, 26, 23, 0.22);
+  font-style: italic;
+  color: var(--ink-muted);
+}
+
+/* ==========================================================================
+   SPREAD 4 · GIF ANIMADO (PÁGS 7–8 CORRIDAS)
+   ========================================================================== */
+
+.gif-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 4px;
+}
+
+.gif-frame {
+  height: 100%;
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.gif-img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 3px;
+  box-shadow: 0 12px 32px rgba(28, 26, 23, 0.25);
+  display: block;
+}
+
+/* ==========================================================================
+   SPREAD 5 · ANEXOS (PÁGS 9–10 CORRIDAS)
+   ========================================================================== */
+
+.anexos-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  overflow-y: auto;
+  padding: 6px 14px;
+}
+
+.anexos-title {
+  margin-bottom: 2px;
+}
+
+.anexos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(220px, 1fr));
+  gap: 18px 28px;
+  width: 100%;
+  max-width: 780px;
+  margin-top: 14px;
+}
+
+.anexo-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.anexo-heading {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--sage);
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+
+.anexo-sub {
+  font-size: 0.88rem;
+  font-style: italic;
+  color: var(--ink-muted);
+  margin-top: -6px;
+}
+
+.anexo-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.anexo-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border: 1px solid rgba(28, 26, 23, 0.26);
+  border-radius: 3px;
+  background: rgba(255, 253, 246, 0.52);
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.anexo-card:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+  transform: translateX(3px);
+}
+
+.anexo-arrow {
+  color: var(--gold);
+  font-size: 1.05rem;
+}
+
+.anexo-card:hover .anexo-arrow {
+  color: var(--paper);
+}
+
+.anexos-end {
+  margin-top: 22px;
+}
+
+.restart-btn {
+  appearance: none;
+  border: 1px solid rgba(28, 26, 23, 0.3);
+  background: transparent;
+  color: var(--ink-muted);
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  padding: 7px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.restart-btn:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ==========================================================================
+   RESPONSIVE: MOBILE PORTRAIT & COMPACT LANDSCAPE
+   ========================================================================== */
+
+@media (max-width: 820px) and (orientation: portrait) {
+  :root {
+    --cenefa-size: 14px;
+  }
+
+  .stage {
+    padding: 8px 8px 58px;
+  }
+
+  .book-viewport {
+    width: 100%;
+    height: 100%;
+  }
+
+  .nav-arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 1rem;
+    top: auto;
+    bottom: 12px;
+    transform: none;
+  }
+
+  .nav-arrow:hover:not(:disabled) {
+    transform: scale(1.05);
+  }
+
+  .nav-prev { left: 6px; }
+  .nav-next { right: 6px; }
+
+  .pager {
+    bottom: 12px;
+    gap: 2px;
+    padding: 4px 6px;
+    max-width: calc(100vw - 96px);
+  }
+
+  .pager-dot {
+    padding: 4px 6px;
+    font-size: 0.74rem;
+  }
+
+  .cover-card {
+    height: auto;
+    width: 100%;
+  }
+
+  .sheet-inner {
+    padding: calc(var(--cenefa-size) + 6px) calc(var(--cenefa-size) + 12px) calc(var(--cenefa-size) + 6px);
+  }
+
+  .logo-ornament {
+    height: 26px;
+  }
+
+  /* Fix vertical stacking: flex column inside a scrollable container so pages NEVER overlap */
+  .two-col-spread {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    height: 100%;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 2px 14px;
+  }
+
+  .spine-divider {
+    flex: 0 0 1px;
+    height: 1px;
+    width: 100%;
+    margin: 4px 0;
+  }
+
+  .page-col {
+    flex: 0 0 auto;
+    overflow: visible;
+    padding: 2px 4px;
+  }
+
+  .tale-col {
+    justify-content: flex-start;
+  }
+
+  .prose,
+  .info-col .prose {
+    font-size: 0.98rem;
+    line-height: 1.5;
+  }
+
+  .tarot-col {
+    padding: 4px 0;
+  }
+
+  .tarot-img {
+    width: 100%;
+    max-height: 62vh;
+    object-fit: contain;
+  }
+
+  .psicomagia-body {
+    justify-content: flex-start;
+    padding: 12px 6px;
+    gap: 16px;
+  }
+
+  .psicomagia-quote {
+    font-size: 1.25rem;
+  }
+
+  .hands-stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .victorian-hand {
+    max-width: 130px;
+    margin: 0 auto;
+  }
+
+  .hand-right {
+    display: none;
+  }
+
+  .music-links {
+    width: 100%;
+    max-width: 260px;
+  }
+
+  .anexos-body {
+    justify-content: flex-start;
+    padding: 10px 6px 14px;
+  }
+
+  .anexos-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+}
+
+/* Short mobile landscape (e.g. iPhone/Android horizontal) — maximize screen usage */
+@media (max-height: 520px) and (orientation: landscape) {
+  :root {
+    --cenefa-size: 12px;
+  }
+
+  .stage {
+    padding: 4px 36px 34px;
+  }
+
+  .book-viewport {
+    width: 100%;
+    height: 100%;
+  }
+
+  .nav-arrow {
+    width: 30px;
+    height: 30px;
+    font-size: 0.92rem;
+  }
+
+  .nav-prev { left: 4px; }
+  .nav-next { right: 4px; }
+
+  .pager {
+    bottom: 4px;
+    padding: 2px 8px;
+    gap: 4px;
+  }
+
+  .pager-dot {
+    padding: 2px 8px;
+    font-size: 0.74rem;
+  }
+
+  .sheet-inner {
+    padding: calc(var(--cenefa-size) + 4px) calc(var(--cenefa-size) + 12px) calc(var(--cenefa-size) + 3px);
+  }
+
+  .logo-ornament {
+    height: 18px;
+  }
+
+  .spread-header {
+    padding-bottom: 2px;
+    margin-bottom: 3px;
+  }
+
+  .spread-footer {
+    padding-top: 2px;
+    margin-top: 3px;
+  }
+
+  .page-num {
+    font-size: 0.76rem;
+  }
+
+  .two-col-spread {
+    gap: 0 16px;
+  }
+
+  .prose,
+  .info-col .prose {
+    font-size: 0.82rem;
+    line-height: 1.38;
+  }
+
+  .psicomagia-body {
+    gap: 8px;
+    padding: 2px 6px;
+  }
+
+  .psicomagia-quote {
+    font-size: 1.05rem;
+  }
+
+  .hands-stage {
+    grid-template-columns: minmax(70px, 140px) auto minmax(70px, 140px);
+    gap: 14px;
+  }
+
+  .music-links {
+    gap: 6px;
+    min-width: 185px;
+  }
+
+  .music-btn {
+    padding: 5px 12px;
+    font-size: 0.86rem;
+  }
+
+  .anexos-body {
+    justify-content: flex-start;
+    padding: 4px 8px;
+  }
+
+  .anexos-grid {
+    gap: 10px 18px;
+    margin-top: 8px;
+  }
+
+  .anexo-card {
+    padding: 6px 10px;
+    font-size: 0.92rem;
+  }
+}
