@@ -14,6 +14,15 @@
   <meta property="og:image" content="https://nachoenblanco.github.io/ceci-nest-pas-una-boda/assets/portada.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
 
+  <!-- PWA & iOS Standalone Fullscreen Support -->
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#1b1a17" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Alba y Nacho" />
+  <link rel="apple-touch-icon" href="assets/portada.jpg" />
+
   <!-- Literary Serif Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -318,8 +327,20 @@
       <button class="pager-dot" data-goto="3">5–6</button>
       <button class="pager-dot" data-goto="4">7–8</button>
       <button class="pager-dot" data-goto="5">9–10</button>
+      <button class="pager-fs" id="btnInstall" title="Guardar en pantalla de inicio" aria-label="Guardar invitación en pantalla de inicio" hidden>&#x2913;</button>
       <button class="pager-fs" id="btnFullscreen" title="Pantalla completa" aria-label="Activar pantalla completa" hidden>&#x26F6;</button>
     </nav>
+
+    <!-- iOS / Manual Save Popover -->
+    <div class="save-modal" id="saveModal" hidden role="dialog" aria-modal="true" aria-labelledby="saveModalTitle">
+      <div class="save-modal-card">
+        <h3 id="saveModalTitle" class="save-modal-title">Guardar invitación</h3>
+        <p class="save-modal-text" id="saveModalText">
+          Para abrirla a pantalla completa en iPhone: pulsa el botón <strong>Compartir</strong> (&#x2399; / &#x2B06;) del navegador y elige <strong>«Añadir a pantalla de inicio»</strong>.
+        </p>
+        <button type="button" class="save-modal-close" id="btnCloseSaveModal">Entendido</button>
+      </div>
+    </div>
 
   </main>
 

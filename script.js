@@ -101,6 +101,49 @@
     });
   }
 
+  // Save / Add to Home Screen (native 1-tap on Android/Chrome, concise guide on iOS)
+  const btnInstall = document.getElementById("btnInstall");
+  const saveModal = document.getElementById("saveModal");
+  const btnCloseSaveModal = document.getElementById("btnCloseSaveModal");
+  let deferredInstallPrompt = null;
+
+  const isStandalone =
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.navigator.standalone === true;
+  const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    if (btnInstall && !isStandalone) btnInstall.hidden = false;
+  });
+
+  if (btnInstall && !isStandalone && isIOS) {
+    btnInstall.hidden = false;
+  }
+
+  if (btnInstall) {
+    btnInstall.addEventListener("click", async () => {
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        btnInstall.hidden = true;
+      } else if (saveModal) {
+        saveModal.hidden = false;
+      }
+    });
+  }
+
+  if (btnCloseSaveModal && saveModal) {
+    btnCloseSaveModal.addEventListener("click", () => {
+      saveModal.hidden = true;
+    });
+    saveModal.addEventListener("click", (e) => {
+      if (e.target === saveModal) saveModal.hidden = true;
+    });
+  }
+
   // Initialize state
   goTo(0);
 })();

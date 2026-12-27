@@ -1,0 +1,19 @@
+{
+  "name": "Ceci n’est pas una boda — Alba y Nacho",
+  "short_name": "Alba y Nacho",
+  "description": "Ceremonia de rito de paso · Solsticio de verano (18 al 20 de junio de 2027).",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1b1a17",
+  "theme_color": "#1b1a17",
+  "icons": [
+    {
+      "src": "assets/portada.jpg",
+      "sizes": "1600x1200",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
